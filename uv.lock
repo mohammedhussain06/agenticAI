@@ -1059,6 +1059,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl", hash = "sha256:5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e", size = 192789, upload-time = "2026-12-15T00:01:11.119Z" },
 ]
 
+[package.optional-dependencies]
+google-genai = [
+    { name = "langchain-google-genai" },
+]
+
 [[package]]
 name = "langchain-classic"
 version = "1.1.0"
@@ -1195,7 +1200,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "ipykernel" },
-    { name = "langchain" },
+    { name = "langchain", extra = ["google-genai"] },
     { name = "langchain-community" },
     { name = "langchain-google-genai" },
     { name = "langchain-groq" },
@@ -1206,7 +1211,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "ipykernel", specifier = ">=7.4.0" },
-    { name = "langchain", specifier = ">=1.7.0" },
+    { name = "langchain", extras = ["google-genai"], specifier = ">=1.7.0" },
     { name = "langchain-community", specifier = ">=0.4.2" },
     { name = "langchain-google-genai", specifier = ">=4.6.0" },
     { name = "langchain-groq", specifier = ">=1.2.1" },
